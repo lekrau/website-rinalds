@@ -180,8 +180,8 @@ function setupMobileMenu() {
 
     hamburgerMenuButton.addEventListener("click", toggleHamburgerMenu);
 
-    const navLinks = document.querySelectorAll("#nav a");
-    navLinks.forEach(link => {
+    const headerLinks = document.querySelectorAll("#nav a, .landing-page .header-container a");
+    headerLinks.forEach(link => {
         link.addEventListener("click", closeHamburgerMenu);
     });
 
