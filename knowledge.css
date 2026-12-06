@@ -115,8 +115,8 @@
     text-decoration: none;
 }
 
-/* Compact legal navigation shared by the knowledge and legal pages. */
-.knowledge-page .footer__legal {
+/* Compact navigation in the legal pages' footer. */
+.knowledge-footer .footer__legal {
     display: flex;
     flex-wrap: wrap;
     gap: 24px;
