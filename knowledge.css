@@ -61,6 +61,12 @@
     font-size: 0.8125rem;
 }
 
+@media (width >700px) {
+    .knowledge-header .nav-mobile-only {
+        display: none;
+    }
+}
+
 @media (width <=700px) {
     .knowledge-main {
         padding: 24px 24px 48px;
@@ -88,10 +94,13 @@
     .knowledge-page .site-header nav.responsive {
         height: auto;
         width: 100%;
+    }
+
+    .legal-page .site-header nav.responsive {
         gap: 20px;
     }
 
-    .knowledge-page .site-header nav.responsive a:not(.nav-page-switch) {
+    .legal-page .site-header nav.responsive a:not(.nav-page-switch) {
         padding: 10px 0;
     }
 }
