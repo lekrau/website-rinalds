@@ -23,14 +23,14 @@
     margin-bottom: 24px;
 }
 
-.legal-page h2 {
+.legal-page main h2 {
     font-size: 1.5rem;
     line-height: 1.3;
     font-weight: 400;
     margin-bottom: 16px;
 }
 
-.legal-page p {
+.legal-page main p {
     line-height: 1.7;
 }
 

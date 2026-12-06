@@ -34,7 +34,7 @@
 }
 
 .knowledge-page a:not(.button):hover {
-    text-decoration: underline;
+    text-decoration-line: underline;
     text-underline-offset: 4px;
 }
 
@@ -49,16 +49,6 @@
 .knowledge-page .button:hover {
     transform: none;
     text-decoration: underline;
-}
-
-.knowledge-page .knowledge-footer {
-    border-top: 1px solid var(--editorial-line);
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    gap: 20px;
-    padding: 22px max(24px, calc((100vw - 1100px) / 2));
-    font-size: 0.8125rem;
 }
 
 @media (width >700px) {
@@ -113,14 +103,6 @@
 
 .knowledge-page .knowledge-header a:not(.nav-page-switch):hover {
     text-decoration: none;
-}
-
-/* Compact navigation in the legal pages' footer. */
-.knowledge-footer .footer__legal {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 24px;
-    color: var(--editorial-muted);
 }
 
 /* Advisor sidebar shared by the blog overview and article pages. */
