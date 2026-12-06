@@ -574,6 +574,49 @@ footer {
     padding: 0;
 }
 
+.footer__contact-method,
+.footer__contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 4px;
+}
+
+.footer__contact-actions {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+.footer__contact .contact-copy {
+    gap: 0;
+    padding: 6px;
+    color: inherit;
+}
+
+.footer__contact .contact-copy:hover {
+    background-color: #edf3f5;
+}
+
+.footer__contact .contact-copy:focus-visible {
+    outline-color: currentColor;
+}
+
+.footer__contact .contact-copy__feedback {
+    color: inherit;
+}
+
+.footer__contact .is-copied .contact-copy__feedback,
+.footer__contact .has-copy-error .contact-copy__feedback {
+    margin-inline-start: 6px;
+}
+
+.footer__contact .has-copy-error .contact-copy__feedback {
+    max-width: none;
+    color: inherit;
+    white-space: normal;
+}
+
 @media (width <=600px) {
     .footer__container {
         flex-direction: column;

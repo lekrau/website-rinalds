@@ -72,8 +72,46 @@
                 <address>
                     <p>Unternehmen Steuerberatung</p>
                     <p>Straße 123, 12345 Köln</p>
-                    <p>E-Mail: <a href="mailto:hallo@steuerberatung.com">hallo@steuerberatung.com</a></p>
-                    <p>Telefon: <a href="tel:+49221234567">+49 221 234567</a></p>
+                    <p class="footer__contact-method">
+                        <span>E-Mail:</span>
+                        <span class="footer__contact-actions">
+                            <a href="mailto:hallo@steuerberatung.com">hallo@steuerberatung.com</a>
+                            <button type="button" class="contact-copy" data-copy-value="hallo@steuerberatung.com"
+                                data-copy-label="E-Mail-Adresse" aria-label="E-Mail-Adresse hallo@steuerberatung.com kopieren"
+                                title="E-Mail-Adresse kopieren">
+                                <svg class="contact-copy__icon contact-copy__icon--copy" aria-hidden="true"
+                                    viewBox="0 0 24 24">
+                                    <path d="M8 8V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-3" />
+                                    <rect x="3" y="8" width="13" height="13" rx="2" />
+                                </svg>
+                                <svg class="contact-copy__icon contact-copy__icon--success" aria-hidden="true"
+                                    viewBox="0 0 24 24">
+                                    <path d="m5 12 4 4L19 6" />
+                                </svg>
+                                <span class="contact-copy__feedback" aria-live="polite"></span>
+                            </button>
+                        </span>
+                    </p>
+                    <p class="footer__contact-method">
+                        <span>Telefon:</span>
+                        <span class="footer__contact-actions">
+                            <a href="tel:+49221234567">+49 221 234567</a>
+                            <button type="button" class="contact-copy" data-copy-value="+49 221 234567"
+                                data-copy-label="Telefonnummer" aria-label="Telefonnummer +49 221 234567 kopieren"
+                                title="Telefonnummer kopieren">
+                                <svg class="contact-copy__icon contact-copy__icon--copy" aria-hidden="true"
+                                    viewBox="0 0 24 24">
+                                    <path d="M8 8V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-3" />
+                                    <rect x="3" y="8" width="13" height="13" rx="2" />
+                                </svg>
+                                <svg class="contact-copy__icon contact-copy__icon--success" aria-hidden="true"
+                                    viewBox="0 0 24 24">
+                                    <path d="m5 12 4 4L19 6" />
+                                </svg>
+                                <span class="contact-copy__feedback" aria-live="polite"></span>
+                            </button>
+                        </span>
+                    </p>
                 </address>
             </div>
         </div>
