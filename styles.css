@@ -15,7 +15,9 @@
     --spacing__vertical--level5: 10px;
     --spacing__vertical--level6: 4px;
     --logo-size: 75px;
-    --header-height: calc(var(--logo-size) + 2 * var(--spacing__vertical--level4));
+    --header-logo-size: 62px;
+    --language-height: 36px;
+    --header-height: calc(var(--language-height) + var(--header-logo-size) + 2 * var(--spacing__vertical--level5));
 }
 
 /* Global Elements */
@@ -83,21 +85,87 @@ button,
 
 /* Header/Nav */
 .site-header {
+    --logo-size: var(--header-logo-size);
+    --header-inset: var(--spacing__horizontal--level1);
     position: fixed;
     z-index: 1;
-    width: 100vw;
-    display: flex;
+    width: 100%;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
     background-color: white;
-    padding: var(--spacing__vertical--level4) var(--spacing__horizontal--level1);
-    gap: 50px;
+    padding-inline: var(--header-inset);
+    column-gap: clamp(14px, 4vw, 58px);
     align-items: center;
-    flex-wrap: wrap;
 }
 
 .header-container {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    padding-block: var(--spacing__vertical--level5);
+}
+
+.language-switch {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    margin-inline: calc(-1 * var(--header-inset));
+    padding-inline: var(--header-inset);
+    background: #f1f6f8;
+    box-shadow: inset 0 -1px #e1eaee;
+    color: #35586c;
+    font-size: 14px;
+}
+
+.language-switch label {
+    display: flex;
+    align-items: center;
+    min-height: var(--language-height);
+    min-width: 7.25em;
+    padding-inline: 8px;
+    gap: 6px;
+    cursor: pointer;
+}
+
+.language-switch label:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.language-switch label:has(:checked) {
+    color: var(--text--main);
+    font-weight: 650;
+}
+
+.language-switch label:has(:focus-visible) {
+    outline: 2px solid var(--text--main);
+    outline-offset: -3px;
+    border-radius: 6px;
+}
+
+.language-switch label:has(:focus-visible) input {
+    outline: none;
+}
+
+/* Reserve space for the active flag so the language names stay in place. */
+.language-switch input {
+    appearance: none;
+    width: 15px;
+    height: 10px;
+    cursor: inherit;
+}
+
+.language-switch input[value="de"]:checked {
+    background: linear-gradient(#171717 0 33.33%, #d00 33.33% 66.67%, #ffce00 66.67%);
+}
+
+.language-switch input[value="lv"]:checked {
+    background: linear-gradient(#9e3039 0 40%, white 40% 60%, #9e3039 60%);
+}
+
+.language-switch input[value="ru"]:checked {
+    background: linear-gradient(white 0 33.33%, #0039a6 33.33% 66.67%, #d52b1e 66.67%);
 }
 
 .hamburger-menu {
@@ -130,9 +198,26 @@ button,
     border-radius: 18px;
 }
 
+@media screen and (700px < width <= 900px) {
+    .site-header {
+        --header-inset: 20px;
+        column-gap: var(--spacing__horizontal--level3);
+    }
+}
+
 @media screen and (width <=700px) {
-    .header-container {
-        width: 100%;
+    :root {
+        --language-height: 44px;
+        --header-logo-size: 54px;
+    }
+
+    .site-header {
+        grid-template-columns: 1fr;
+    }
+
+    .language-switch {
+        justify-content: center;
+        padding-inline: 0;
     }
 
     .hamburger-menu {
@@ -155,13 +240,13 @@ button,
     }
 
     .site-header:has(nav.responsive) {
-        height: 100vh;
-        align-items: flex-start;
-        gap: 30px;
+        height: 100dvh;
+        align-content: start;
+        overflow-y: auto;
     }
 
     .site-header nav.responsive {
-        height: 100%;
+        margin-top: var(--spacing__vertical--level3);
         display: flex;
         flex-direction: column;
     }

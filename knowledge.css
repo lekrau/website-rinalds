@@ -16,8 +16,6 @@
 .knowledge-page .knowledge-header {
     position: sticky;
     top: 0;
-    width: 100%;
-    flex-wrap: nowrap;
     border-bottom: 1px solid var(--editorial-line);
 }
 
@@ -62,10 +60,6 @@
         padding: 24px 24px 48px;
     }
 
-    .knowledge-page .knowledge-header {
-        flex-wrap: wrap;
-    }
-
     .knowledge-page .hamburger-menu {
         min-width: 44px;
         min-height: 44px;
@@ -76,28 +70,12 @@
         transform: none;
     }
 
-    .knowledge-page .site-header:has(nav.responsive) {
-        height: 100dvh;
-        align-content: flex-start;
-    }
-
-    .knowledge-page .site-header nav.responsive {
-        height: auto;
-        width: 100%;
-    }
-
     .legal-page .site-header nav.responsive {
         gap: 20px;
     }
 
     .legal-page .site-header nav.responsive a:not(.nav-page-switch) {
         padding: 10px 0;
-    }
-}
-
-@media (width <=600px) {
-    .knowledge-page .knowledge-header {
-        gap: 20px;
     }
 }
 
