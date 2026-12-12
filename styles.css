@@ -659,6 +659,12 @@ footer {
     padding: 0;
 }
 
+.footer__credit {
+    margin-top: var(--spacing__vertical--level2);
+    font-size: 0.875rem;
+    text-align: center;
+}
+
 .footer__contact-method,
 .footer__contact-actions {
     display: flex;
@@ -715,19 +721,22 @@ footer a:hover {
 
 .footer__navigation a,
 .footer__legal a,
-.footer__contact a {
+.footer__contact a,
+.developer-credit-link {
     color: inherit;
     text-decoration: underline;
     text-underline-offset: 4px;
 }
 
-.footer__contact a:hover {
+.footer__contact a:hover,
+.developer-credit-link:hover {
     text-decoration-thickness: 2px;
 }
 
 .footer__navigation a:focus-visible,
 .footer__legal a:focus-visible,
-.footer__contact a:focus-visible {
+.footer__contact a:focus-visible,
+.developer-credit-link:focus-visible {
     outline: 2px solid var(--text--main);
     outline-offset: 5px;
 }
