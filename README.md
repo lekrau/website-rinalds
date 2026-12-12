@@ -32,6 +32,7 @@ HTML ist eine Auszeichnungssprache, CSS eine Stylesheet-Sprache und JavaScript d
 | Artikel „Ist das legal?“ und „Wer sind wir?“ | [ist-das-legal.html](ist-das-legal.html) und [wer-sind-wir.html](wer-sind-wir.html); derzeit einfache TBD-Platzhalterseiten |
 | Porträt, Name und Kontaktdaten in den Seitenleisten | [blog.html](blog.html) und [wie-viel-geld-bekomme-ich.html](wie-viel-geld-bekomme-ich.html), nach `class="overview-sidebar"` suchen |
 | Impressum und Datenschutz | [impressum.html](impressum.html) und [datenschutz.html](datenschutz.html); derzeit Platzhalter |
+| Seitentitel und Symbol im Browser-Tab | Im `<head>` der jeweiligen HTML-Datei nach `<title>` und `rel="icon"` suchen. Alle Seiten verwenden [favicon.png](assets/images/favicon.png). |
 
 Die Landingpage ist die Startseite `index.html`. Die Blogübersicht und die einzelnen Artikel sind eigenständige Seiten. Ihre Inhalte werden nicht automatisch miteinander abgeglichen.
 
@@ -89,6 +90,8 @@ Für einen Bildwechsel `src` durch die Adresse des neuen Bildes ersetzen und `al
 
 Alle eingebundenen Bilder liegen im Projektordner `assets/images/`: Logo, großes Bild der Landingpage, Kontakticons, Artikel- und Porträtplatzhalter sowie das Symbol für die drei Schritte auf der Landingpage.
 
+Das R-Logo im Browser-Tab liegt separat als `assets/images/favicon.png` vor. Bei einem Logo-Wechsel auch dieses Symbol prüfen. Wird die Datei unter einem neuen Namen oder in einem anderen Format gespeichert, den `rel="icon"`-Eintrag auf allen HTML-Seiten entsprechend aktualisieren.
+
 Neue Bilder ebenfalls in `assets/images/` ablegen, etwa als `assets/images/portraet.jpg`; dann diesen relativen Pfad als `src` verwenden und den Bildordner mit veröffentlichen. Ein lokaler Pfad wie `/Users/...` funktioniert auf der veröffentlichten Website nicht. Bei externen Bildadressen muss der `src`-Wert direkt auf eine Bilddatei zeigen, nicht auf eine Freigabe- oder Vorschauseite.
 
 Ein ähnliches Seitenverhältnis hilft, den vorgesehenen Bildausschnitt zu erhalten. Bei abweichenden Bildproportionen kann eine Anpassung der Größenangaben oder des Zuschnitts nötig werden. Anschließend auf großem und kleinem Bildschirm prüfen. Ein mehrfach verwendetes Bild, beispielsweise das Logo, muss an allen betroffenen Stellen ersetzt werden.
@@ -111,13 +114,15 @@ Stand: 10.11.2026
 
 ### Kontaktdaten und Terminlinks ändern
 
-Kontaktdaten sind an mehreren Stellen direkt eingetragen: im Kontaktbereich und Footer der Landingpage, in den Seitenleisten der Blogseiten sowie gegebenenfalls auf den rechtlichen Seiten. Im Projekt nach dem alten Wert suchen und die Fundstellen einzeln prüfen.
+Kontaktdaten stehen im Kontaktbereich der Landingpage, in den Seitenleisten der Blogübersicht und des Beispielartikels sowie in den Fußzeilen dieser drei Seiten, des Impressums und der Datenschutzseite. Die Fußzeilen enthalten direkte E-Mail- und Telefonlinks mit Kopierbuttons. Beim Ändern der Kontaktdaten im Projekt nach dem alten Wert suchen und die Fundstellen einzeln prüfen. Telefonnummern können im sichtbaren Text und in Linkzielen unterschiedlich formatiert sein.
 
 Bei einem Kopierbutton müssen **sichtbarer Text**, **`data-copy-value`** und die anfängliche **`aria-label`-Beschriftung** zusammenpassen. Nur den sichtbaren Text zu ändern reicht nicht: Der Button würde sonst weiterhin den alten Wert kopieren.
 
-- WhatsApp: Auch das Linkziel mit `https://wa.me/...` aktualisieren.
-- E-Mail: Auch die Adresse nach `mailto:` im Linkziel aktualisieren.
-- Calendly: Die Terminadresse steht in `index.html` sowohl in `data-url` des Widgets als auch im Ersatzlink. Bei einem Wechsel beide Stellen anpassen und die vorhandenen URL-Parameter des Widgets berücksichtigen.
+- Bei einer neuen Telefonnummer auch die Linkziele mit `tel:` in den Fußzeilen und mit `https://wa.me/...` im Kontaktbereich und in den Seitenleisten aktualisieren.
+- Bei einer neuen E-Mail-Adresse auch die Adresse nach `mailto:` im Linkziel aktualisieren.
+- Bei einem Wechsel der Calendly-Terminadresse in `index.html` sowohl `data-url` des Widgets als auch den Ersatzlink anpassen und die vorhandenen URL-Parameter des Widgets berücksichtigen.
+
+Der verlinkte Hinweis „Webentwicklung: Leon S. Krause“ steht im Impressum und in den fünf Fußzeilen. Die Fundstellen lassen sich über `developer-credit-link` finden.
 
 ## 4. Änderungen prüfen
 
@@ -125,21 +130,24 @@ Nach Inhaltsänderungen die betroffenen Seiten im Browser kontrollieren:
 
 - Stimmen Texte, Bilder und Links? Sind auch Vorschautexte und wiederholte Angaben aktualisiert?
 - Bleibt das Layout bei schmalem und breitem Browserfenster lesbar, insbesondere bei längeren Texten und neuen Bildern?
-- Funktionieren mobiles Menü, FAQ-Wechsel, Inhaltsverzeichnis und Kopierbuttons weiterhin? Bei geänderten Kontaktdaten den tatsächlich kopierten Wert prüfen.
+- Funktionieren mobiles Menü, FAQ-Wechsel und Inhaltsverzeichnis weiterhin? Das Logo führt auf der Landingpage zum Seitenanfang und auf den ausgebauten Unterseiten zur Startseite. Im mobilen Menü der Blogübersicht und des Beispielartikels führt „Kontakt“ zum Kontaktbereich der Landingpage.
+- Funktionieren die Navigations- und Kontaktlinks im Footer? Bei geänderten Kontaktdaten auch die Linkziele und den tatsächlich kopierten Wert prüfen.
 - Stimmen Terminlink und Kalenderziel? Falls der eingebettete Kalender nicht lädt, lässt sich der Ersatzlink öffnen?
 
 Den geprüften Stand als neue Arbeitsversion sichern, beispielsweise mit Git. Eine spätere Veröffentlichung erfordert eine gesonderte Einrichtung von Hosting und Veröffentlichungsweg; diese gehört nicht zur Pilotübergabe.
 
 ## 5. Technische Orientierung für einen nachfolgenden Entwickler
 
-Das Projekt verwendet HTML, CSS und JavaScript ohne Framework, Paketinstallation oder Build-Schritt. Es kann von einem Webserver als statische Website ausgeliefert werden. Seitenübergreifend wiederholte Bereiche wie Header und Kontaktdaten sind direkt in den jeweiligen HTML-Dateien enthalten; es gibt derzeit keine gemeinsame Template-Datei.
+Das Projekt verwendet HTML, CSS und JavaScript ohne Framework, Paketinstallation oder Build-Schritt. Es kann von einem Webserver als statische Website ausgeliefert werden. Seitenübergreifend wiederholte Bereiche wie Header und Footer stehen direkt in den jeweiligen HTML-Dateien. Gemeinsame Änderungen am Aufbau daher auf allen betroffenen Seiten vornehmen.
+
+Die Sprachleiste (`.language-switch`) auf den ausgebauten Seiten markiert die Auswahl zwischen Deutsch, Lettisch und Russisch mit HTML-Radiobuttons und gemeinsamen CSS-Regeln. Die Pilotinhalte bleiben bei jeder Auswahl auf Deutsch.
 
 ### Gestaltung
 
 | Datei | Zuständigkeit |
 | --- | --- |
 | [reset.css](reset.css) | Gemeinsame Browser-Grundformatierung |
-| [styles.css](styles.css) | Zentrale Gestaltungsvariablen, gemeinsame Komponenten und Landingpage |
+| [styles.css](styles.css) | Zentrale Gestaltungsvariablen, Header mit Sprachleiste, gemeinsamer Footer und Landingpage |
 | [knowledge.css](knowledge.css) | Gemeinsame Gestaltung der Blog- und rechtlichen Seiten |
 | [blog.css](blog.css) | Blogübersicht |
 | [article.css](article.css) | Artikellayout |
@@ -156,7 +164,7 @@ Das Projekt verwendet HTML, CSS und JavaScript ohne Framework, Paketinstallation
 | --- | --- |
 | `setupCalendly()` | Kalender laden und bei Ladeproblemen den Ersatzlink anzeigen |
 | `setupSectionNavigation()` | Aktiven Abschnitt in der Kopfzeilennavigation markieren und die gemessene Headerhöhe bereitstellen |
-| `setupMobileMenu()` | Mobiles Menü einschließlich Escape-Taste und Zurücksetzen beim Größenwechsel |
+| `setupMobileMenu()` | Mobiles Menü einschließlich Escape-Taste und Zurücksetzen beim Größenwechsel. Auf der Landingpage schließt auch ein Klick auf das Logo das Menü. |
 | `setupFaqTabs()` | Startseiten-FAQ einschließlich Tastaturbedienung und Direktlinks |
 | `setupClipboardButtons()` | Kontaktdaten kopieren und Rückmeldung anzeigen |
 
